@@ -1,6 +1,3 @@
-streamlit
-pandas
-numpy
-plotly
-scikit-learn
-openpyxl
+flask
+azure-ai-textanalytics
+python-dotenv

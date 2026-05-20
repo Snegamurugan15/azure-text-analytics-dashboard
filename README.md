@@ -1,32 +1,40 @@
-# Azure Text Analytics Dashboard
+# Azure Text Analytics API Project
 
-NLP project for sentiment analysis, named-entity recognition, and language detection workflows inspired by Azure Text Analytics API.
+This project demonstrates an enterprise NLP workflow using the Azure Text Analytics API pattern: sentiment analysis, named entity recognition, and language detection for customer feedback. Instead of another dashboard, the cleaned version is a Flask app with both a browser UI and a JSON API.
 
-## Portfolio Context
+## Why Flask Here
 
-This repository is a cleaned public portfolio version of coursework/project material maintained under Snega Murugan's GitHub profile. Raw folders, virtual environments, private keys, and large datasets were intentionally excluded.
+The original project was about integrating an NLP service into a business workflow. A Flask API better represents that use case than a static dashboard because it can be embedded into CRM, ticketing, or customer-support systems.
 
 ## Features
 
-- Professional Streamlit dashboard or app entrypoint.
-- Sample data included so the project can run without private credentials.
-- Original analysis/code artifacts preserved where safe.
-- Clear setup and run instructions for recruiters and technical reviewers.
+- `POST /analyze` JSON endpoint.
+- Browser form for manual testing.
+- Azure Text Analytics integration through environment variables.
+- Local fallback mode so reviewers can run the project without Azure credentials.
 
-## Setup
+## Environment Variables
 
 ```powershell
-python -m venv .venv
-.\.venv\Scriptsctivate
-pip install -r requirements.txt
+$env:AZURE_TEXT_ENDPOINT="https://your-resource.cognitiveservices.azure.com/"
+$env:AZURE_TEXT_KEY="your_key"
 ```
+
+If these are not set, the app runs in local demo mode.
 
 ## Run
 
 ```powershell
-streamlit run streamlit_app.py
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
 ```
 
-## Notes
+## API Example
 
-- The app includes a local demo mode so it runs without Azure credentials. Add Azure SDK integration later using environment variables.
+```powershell
+curl -X POST http://127.0.0.1:5000/analyze `
+  -H "Content-Type: application/json" `
+  -d "{\"text\":\"The support response was excellent but the migration delay was frustrating.\"}"
+```
